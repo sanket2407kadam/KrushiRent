@@ -1,95 +1,307 @@
-# KrushiRent
+# KrushiRent 🌾
 
-KrushiRent is an agricultural equipment rental marketplace for farmers and equipment owners across India. The codebase is structured as a frontend/backend monorepo so public pages, authenticated workflows, and API domains can evolve independently.
+**KrushiRent** is an agricultural equipment rental marketplace designed to connect farmers and equipment owners across India. It aims to make agricultural machinery more accessible through a digital platform where farmers can discover equipment and owners can manage rental opportunities.
 
-## Architecture
+The project follows a **Frontend + Backend Monorepo Architecture**, with independently structured applications for the user interface and REST API.
 
-- `frontend/`: Next.js App Router, React, TypeScript, Tailwind CSS, and shared API client.
-- `backend/`: Django REST Framework project, versioned API entry point, and modular domain apps.
-- PostgreSQL is the development database; local configuration is in `docker-compose.yml`.
-- Secrets and environment-specific values belong in the repository-root `.env` file, never in source control.
+## 🚀 Project Overview
 
-Backend domains are separated into `accounts`, `organizations`, `equipment`, `bookings`, `payments`, `reviews`, `notifications`, and `subscriptions`. Organization and subscription apps are structural foundations only; no tenant or subscription behavior is enabled in this phase.
+KrushiRent is being developed to simplify agricultural equipment rentals by bringing farmers and equipment owners together on a single platform.
 
-## Prerequisites
+### Key Highlights
 
-- Node.js 20.9 or later and npm
+- Modern agricultural marketplace interface.
+- Separate frontend and backend architecture.
+- Modular Django REST Framework backend.
+- PostgreSQL database integration.
+- Public information and equipment category pages.
+- Authentication-ready application structure.
+- Local demo data for preview and testing.
+- SEO-friendly public routes and sitemap configuration.
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | Next.js, React.js, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Python, Django, Django REST Framework |
+| Database | PostgreSQL 16+ |
+| API Architecture | REST API, Versioned API |
+| Package Management | npm, pip |
+| Development Tools | VS Code, Docker Desktop, Git, GitHub |
+
+## 📁 Project Structure
+
+```text
+KrushiRent/
+│
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── lib/
+│   ├── public/
+│   ├── package.json
+│   └── .env.example
+│
+├── backend/
+│   ├── accounts/
+│   ├── organizations/
+│   ├── equipment/
+│   ├── bookings/
+│   ├── payments/
+│   ├── reviews/
+│   ├── notifications/
+│   ├── subscriptions/
+│   ├── manage.py
+│   └── requirements.txt
+│
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
+
+## 🧩 Backend Modules
+
+The backend is divided into independent domain applications:
+
+| Module | Responsibility |
+|---|---|
+| Accounts | User account foundation |
+| Organizations | Organization structure |
+| Equipment | Agricultural equipment domain |
+| Bookings | Rental booking domain |
+| Payments | Payment domain |
+| Reviews | Rental review domain |
+| Notifications | Notification domain |
+| Subscriptions | Subscription structure |
+
+**Note:** Organizations and subscriptions are currently structural foundations. Tenant and subscription behavior is not enabled in this phase.
+
+## ⚙️ Prerequisites
+
+Install the following before running the project:
+
+- Node.js 20.9 or later
+- npm
 - Python 3.12 or later
-- Docker Desktop (or a local PostgreSQL 16+ instance)
+- Docker Desktop or PostgreSQL 16+
+- Git
 
-## Local setup
+## 💻 Installation & Setup
 
-1. Copy `.env.example` to `.env` and replace `DJANGO_SECRET_KEY` with a random value. Copy `frontend/.env.example` to `frontend/.env.local`.
-2. Start PostgreSQL:
+### 1. Clone the Repository
 
-   ```powershell
-   docker compose up -d db
-   ```
+```bash
+git clone https://github.com/sanket2407kadam/KrushiRent.git
+cd KrushiRent
+```
 
-3. Install and start the frontend:
+### 2. Configure Environment Variables
 
-   ```powershell
-   cd frontend
-   npm install
-   npm run dev
-   ```
+Copy the root environment example:
 
-   The frontend is available at `http://localhost:3000`.
+```powershell
+Copy-Item .env.example .env
+```
 
-4. In a separate terminal, install and start the backend:
+Copy the frontend environment example:
 
-   ```powershell
-   cd backend
-   py -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   python -m pip install -r requirements.txt
-   python manage.py migrate
-   python manage.py runserver
-   ```
+```powershell
+Copy-Item frontend/.env.example frontend/.env.local
+```
 
-   The API health endpoint is `http://localhost:8000/api/v1/health/`.
+Update the environment values before starting the applications.
 
-The API reads the root `.env` file. Frontend requests use `NEXT_PUBLIC_API_BASE_URL`. Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin before deployment so generated canonical URLs and the sitemap use the deployed domain.
+Generate a secure random value for `DJANGO_SECRET_KEY`.
 
-## Local demo data
+### 3. Start PostgreSQL
 
-After migrations and PostgreSQL setup, create isolated preview accounts and marketplace activity:
+Using Docker Desktop:
+
+```bash
+docker compose up -d db
+```
+
+### 4. Start the Frontend
+
+Open a terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend URL:
+
+```text
+http://localhost:3000
+```
+
+### 5. Start the Backend
+
+Open another terminal from the project root:
 
 ```powershell
 cd backend
+
+py -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install -r requirements.txt
+
+python manage.py migrate
+
+python manage.py runserver
+```
+
+Backend URL:
+
+```text
+http://localhost:8000
+```
+
+API Health Check:
+
+```text
+http://localhost:8000/api/v1/health/
+```
+
+### 6. Frontend API Configuration
+
+The frontend uses the following environment variable:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
+```
+
+Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin before deployment.
+
+The backend reads environment-specific configuration from the repository-root `.env` file.
+
+## 🧪 Local Demo Data
+
+KrushiRent provides a local demo seeding command for previewing the application.
+
+Run:
+
+```powershell
+cd backend
+
 .\.venv\Scripts\python.exe manage.py seed_demo
 ```
 
-The command is intended for local preview only and creates:
+The command creates isolated preview accounts and sample marketplace activity.
 
-- Farmer: `farmer@krushirent.demo`
-- Equipment owner: `owner@krushirent.demo`
-- Administrator: `admin@krushirent.demo`
-- Demo password for all accounts: `KrushiDemo@2026`
-- Two active equipment listings
-- Pending, confirmed and completed bookings
-- Demo payment records
-- In-app notifications
-- A completed-rental review
+### Demo Accounts
 
-The login page also provides one-click farmer, owner and admin preview buttons. Demo credentials must not be enabled or exposed in production.
+| Role | Email |
+|---|---|
+| Farmer | farmer@krushirent.demo |
+| Equipment Owner | owner@krushirent.demo |
+| Administrator | admin@krushirent.demo |
 
-## Public website
+**Demo Password (all accounts):**
 
-- Public information routes: `/about`, `/contact`, and `/how-it-works`.
-- Equipment discovery: `/equipment` and static category pages under `/equipment/categories/`.
-- Location routes remain `noindex` until verified inventory exists. Individual equipment details will be added when real listing data is available; sample listings are intentionally not used.
-- `/sitemap.xml` includes public information and category pages. `/robots.txt` excludes login, dashboard, profile, admin, and API routes.
+```text
+KrushiDemo@2026
+```
 
-## Photography credits
+### Demo Data Includes
 
-The Phase 2 homepage uses locally stored, genuine farm photographs from Pexels under the Pexels License. The images are not AI-generated or placeholders:
+- Two active equipment listings.
+- Pending, confirmed and completed bookings.
+- Demo payment records.
+- In-app notifications.
+- A completed-rental review.
 
-- Hero image, farmer plowing in Ooty: [Pexels photo 26730197](https://www.pexels.com/photo/farmer-on-tractor-on-field-26730197/) by Binny Thomas.
-- Indian women farmers with a tractor: [Pexels photo 20445171](https://www.pexels.com/photo/farmers-in-india-20445171/) by EqualStock.
+The login page also provides one-click Farmer, Owner and Admin preview buttons.
 
-Each photo links to its original Pexels page; the license is linked above. Future owner-uploaded equipment photos will come from actual listings rather than demo inventory.
+**Important:** Demo credentials and seed data are intended for local development only. Never enable or expose demo accounts in production.
 
-## Project status
+## 🌐 Public Website Routes
 
-The project has the Phase 1 architecture, Phase 2 design system and homepage, and Phase 3 public information and category pages. Marketplace models, verified listings, listing details, bookings, account flows, admin features, and integrations remain for their corresponding phases. The configured integration environment variables are placeholders and do not imply that payment, email, maps, or media services are active.
+| Route | Description |
+|---|---|
+| `/about` | About KrushiRent |
+| `/contact` | Contact information |
+| `/how-it-works` | Platform workflow |
+| `/equipment` | Equipment discovery |
+| `/equipment/categories/` | Equipment category pages |
+| `/sitemap.xml` | Public website sitemap |
+| `/robots.txt` | Search engine crawling rules |
+
+Location routes remain `noindex` until verified inventory is available.
+
+Individual equipment detail pages will be introduced when real listing data becomes available. Sample listings are intentionally not used.
+
+## 🔍 SEO & Website Configuration
+
+- Public information and category pages are included in the sitemap.
+- Login, dashboard, profile, admin and API routes are excluded from search engine indexing.
+- Canonical URLs are configured using `NEXT_PUBLIC_SITE_URL`.
+- Location pages remain noindex until verified inventory exists.
+
+## 📸 Photography Credits
+
+The Phase 2 homepage uses genuine farm photographs hosted locally in the project. These images are sourced from Pexels under the Pexels License.
+
+| Image | Photographer | Source |
+|---|---|---|
+| Farmer plowing in Ooty | Binny Thomas | [Pexels Photo 26730197](https://www.pexels.com/photo/farmer-on-tractor-on-field-26730197/) |
+| Indian women farmers with a tractor | EqualStock | [Pexels Photo 20445171](https://www.pexels.com/photo/farmers-in-india-20445171/) |
+
+Each photograph links to its original Pexels page.
+
+Future equipment photographs will come from actual equipment listings rather than demo inventory.
+
+## 📌 Development Progress
+
+| Phase | Description | Status |
+|---|---|---|
+| Phase 1 | Project architecture and backend foundation | Completed |
+| Phase 2 | Design system and homepage | Completed |
+| Phase 3 | Public information and category pages | Completed |
+| Phase 4 | Marketplace models and verified listings | Planned |
+| Phase 5 | Equipment details and booking workflows | Planned |
+| Phase 6 | Account flows and administration features | Planned |
+| Phase 7 | External integrations | Planned |
+
+### Upcoming Development
+
+- Equipment listing management.
+- Verified equipment inventory.
+- Individual equipment detail pages.
+- Farmer and equipment owner workflows.
+- Rental booking management.
+- Payment integration.
+- Email and notification integrations.
+- Maps and location-based discovery.
+- Administrative management features.
+
+**Project Status:** KrushiRent is under active development. Configured integration environment variables are placeholders and do not indicate that payment, email, maps or media services are active.
+
+## 🔐 Security Notes
+
+- Never commit `.env` or `.env.local` files.
+- Keep database credentials and API secrets private.
+- Use a secure Django secret key.
+- Do not expose demo credentials in production.
+- Configure production environment variables separately.
+
+## 👨‍💻 Developer
+
+**Sanket Kadam**
+
+Java Full Stack Developer | Software Developer
+
+- GitHub: [@sanket2407kadam](https://github.com/sanket2407kadam)
+- LinkedIn: [Sanket Kadam](https://www.linkedin.com/in/sanket-kadam2004/)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
+
+**KrushiRent — Empowering Farmers Through Accessible Agricultural Equipment Rentals.**
